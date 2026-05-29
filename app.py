@@ -8,7 +8,17 @@ app = Flask(__name__)
 # ── Home Route ──────────────────────────────────────────
 @app.route('/')
 def home():
-    return jsonify({"message": "Welcome to the Calculator API!"})
+    return '''
+    <h1>Welcome to the Calculator API!</h1>
+    <h3>Click any operation below to test:</h3>
+    <ul>
+        <li><a href="/add?a=10&b=5">Addition (10 + 5)</a></li>
+        <li><a href="/subtract?a=10&b=3">Subtraction (10 - 3)</a></li>
+        <li><a href="/multiply?a=4&b=7">Multiplication (4 x 7)</a></li>
+        <li><a href="/divide?a=20&b=4">Division (20 / 4)</a></li>
+    </ul>
+    <p>To use your own numbers, change the values of a and b in the URL</p>
+    '''
 
 
 # ── Addition ─────────────────────────────────────────────
